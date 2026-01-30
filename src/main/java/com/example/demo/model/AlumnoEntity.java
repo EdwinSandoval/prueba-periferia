@@ -1,21 +1,22 @@
 package com.example.demo.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.*;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.relational.core.mapping.Column;
-import org.springframework.data.relational.core.mapping.Table;
 
 @Getter
 @Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Table("alumno")
+@Table(schema = "alumno")
 public class AlumnoEntity {
 
     @Id
     private Long id;
-    @Column("alumno_id")
+
+    @Column(name = "alumno_id")
     private String alumnoId;
 
     private String nombre;
